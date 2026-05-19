@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class World extends Model
 {
@@ -16,19 +19,19 @@ class World extends Model
         ];
     }
 
-    public function creator()
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function members()
+    public function members(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'world_members')
                     ->withPivot('role', 'created_at', 'updated_at')
                     ->withTimestamps();
     }
 
-    public function villagers()
+    public function villagers(): HasMany
     {
         return $this->hasMany(Villager::class);
     }
