@@ -29,4 +29,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function worlds()
+    {
+        return $this->hasMany(World::class);
+    }
+
+    public function memberWorlds()
+    {
+        return $this->belongsToMany(World::class, 'world_members')
+                    ->withPivot('role', 'created_at', 'updated_at')
+                    ->withTimestamps();
+    }
 }
